@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Interactivo - Estilo Profesional</title>
+  
+  <!-- Cargar MathJax para fórmulas LaTeX -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
+  <!-- Enlazar archivos CSS y JS externos -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/scripts.js" defer></script>
+</head>
+<body>
+
+<div class="editor-container">
+  <h1>Editor Interactivo</h1>
+  
+  <div class="info-block">
+    <p>Utilice los botones siguientes para agregar elementos a su documento. Puede agregar títulos, párrafos, fórmulas matemáticas en LaTeX e imágenes.</p>
+  </div>
+
+  <div class="controls">
+    <button class="btn-sim" onclick="addTitle()">Agregar Título</button>
+    <button class="btn-sim" onclick="addSubtitle()">Agregar Subtítulo</button>
+    <button class="btn-sim" onclick="addParagraph()">Agregar Párrafo</button>
+    <button class="btn-sim" onclick="addLatex()">Agregar Fórmula LaTeX</button>
+    <button class="btn-sim" onclick="addImage()">Agregar Imagen</button>
+    <button class="btn-sim btn-sim-rojo" onclick="clearSlide()">Limpiar Todo</button>
+    <button class="btn-sim" onclick="downloadHTML()">Descargar HTML</button>
+    <!-- NUEVOS BOTONES -->
+    <button class="btn-sim" onclick="undo()">Deshacer</button>
+    <button class="btn-sim" onclick="redo()">Rehacer</button>
+
+    <button class="btn-sim" onclick="deleteElement()">Borrar Elemento</button>
+    <button class="btn-sim" onclick="insertBeforeElement()">Insertar Antes</button>
+    <button class="btn-sim" onclick="insertAfterElement()">Insertar Después</button>
+    <button class="btn-sim" onclick="editElement()">Editar Elemento</button>
+
+
+  </div>
+
+  <!-- Selector de colores para materias -->
+  <div class="color-selector">
+    <h3>Color para Títulos y Subtítulos</h3>
+    <div class="color-options">
+      <div class="color-option color-matematicas" onclick="changeTitleColor('#004080')" ></div>
+      <div class="color-option color-ciencias" onclick="changeTitleColor('#007c00')" ></div>
+      <div class="color-option color-historia" onclick="changeTitleColor('#8B4513')" ></div>
+      <div class="color-option color-literatura" onclick="changeTitleColor('#800080')" ></div>
+      <div class="color-option color-arte" onclick="changeTitleColor('#FF8C00')" ></div>
+      <div class="color-option color-geografia" onclick="changeTitleColor('#008080')" ></div>
+    </div>
+  </div>
+
+  <div id="slide" class="slide"></div>
+</div>
+
+</body>
+</html>
